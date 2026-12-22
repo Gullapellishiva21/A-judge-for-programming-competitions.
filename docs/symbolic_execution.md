@@ -241,7 +241,7 @@ The loop is unrolled for len(L) ≤ 2. `w` is the symbolic count of wrong attemp
 | 9 | (1,10,1,0) | T≤0 → ValueError | (all negated, stop) |
 
 All 9 iterations produce 9 different line traces, so every path was reached. The iteration tables for
-the other functions are in `test_concolic_testing.py`, with each row's note giving the observed
+the other functions are in the `test_<story>_concolic_testing.py` files, with each row's note giving the observed
 constraint and the negated one.
 
 ## 5. Results
