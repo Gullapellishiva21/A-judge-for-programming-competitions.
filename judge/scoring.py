@@ -108,3 +108,29 @@ def is_visible_on_scoreboard(submission_minute, contest_duration, freeze_minutes
     if submission_minute < freeze_start:                              # B7
         return True
     return False
+
+
+# ---------------------------------------------------------------------------
+# D9 - As an organiser, I want each problem labelled by difficulty from the
+#      results so that I can review the problem set after the contest.
+# ---------------------------------------------------------------------------
+def classify_problem_difficulty(accepted, total_attempts, solved_teams, total_teams):
+    """Return Unattempted / Easy / Medium / Hard / Unsolved for one problem."""
+    if total_teams <= 0:                                              # B1
+        raise ValueError("total_teams must be positive")
+    if accepted < 0 or total_attempts < 0 or solved_teams < 0:        # B2
+        raise ValueError("counts cannot be negative")
+    if accepted > total_attempts:                                     # B3
+        raise ValueError("accepted cannot exceed total_attempts")
+    if solved_teams > total_teams or solved_teams > accepted:         # B4
+        raise ValueError("solved_teams is inconsistent with the other counts")
+    if total_attempts == 0:                                           # B5
+        return "Unattempted"
+    solve_ratio = solved_teams / total_teams
+    if solve_ratio >= 0.75:                                           # B6
+        return "Easy"
+    if solve_ratio >= 0.40:                                           # B7
+        return "Medium"
+    if solved_teams > 0:                                              # B8
+        return "Hard"
+    return "Unsolved"
