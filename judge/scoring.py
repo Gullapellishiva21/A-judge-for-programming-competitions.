@@ -83,3 +83,28 @@ def rank_leaderboard(entries):
         row["rank"] = rank
         ranked.append(row)
     return ranked
+
+
+# ---------------------------------------------------------------------------
+# D6 - As an organiser, I want the scoreboard frozen for the last minutes
+#      so that the final result stays a surprise until it is published.
+# ---------------------------------------------------------------------------
+def is_visible_on_scoreboard(submission_minute, contest_duration, freeze_minutes,
+                             viewer_role, results_published):
+    """Decide whether a submission's result may be shown to ``viewer_role``."""
+    if contest_duration <= 0:                                         # B1
+        raise ValueError("contest_duration must be positive")
+    if freeze_minutes < 0 or freeze_minutes > contest_duration:       # B2
+        raise ValueError("freeze_minutes must be between 0 and contest_duration")
+    if submission_minute < 0 or submission_minute > contest_duration:  # B3
+        raise ValueError("submission_minute must be inside the contest")
+    if viewer_role in STAFF_ROLES:                                    # B4
+        return True
+    if results_published:                                             # B5
+        return True
+    if freeze_minutes == 0:                                           # B6
+        return True
+    freeze_start = contest_duration - freeze_minutes
+    if submission_minute < freeze_start:                              # B7
+        return True
+    return False
