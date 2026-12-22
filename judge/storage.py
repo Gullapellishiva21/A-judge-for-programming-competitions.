@@ -47,3 +47,37 @@ def save_state(state, file_path):
         handle.write(text)
     os.replace(temp_path, file_path)
     return len(text)
+
+
+# ---------------------------------------------------------------------------
+# D2 - As an admin, I want the saved state loaded and checked at start-up
+#      so that the system continues where it stopped and rejects corrupt data.
+# ---------------------------------------------------------------------------
+def load_state(file_path):
+    """Load and validate the state saved by :func:`save_state`.
+
+    * missing or empty file  -> a new empty state
+    * invalid JSON           -> StorageError
+    * wrong structure        -> StorageError
+    * wrong format version   -> StorageError
+    * missing sections       -> repaired with empty sections
+    """
+    if not os.path.exists(file_path):                                 # B1
+        return empty_state()
+    with open(file_path, "r", encoding="utf-8") as handle:
+        text = handle.read()
+    if text.strip() == "":                                            # B2
+        return empty_state()
+    try:
+        payload = json.loads(text)
+    except json.JSONDecodeError as error:                             # B3
+        raise StorageError("data file is corrupted: " + str(error))
+    if not isinstance(payload, dict) or not isinstance(payload.get("data"), dict):  # B4
+        raise StorageError("data file has an invalid structure")
+    if payload.get("version") != FORMAT_VERSION:                      # B5
+        raise StorageError("unsupported data file version: " + str(payload.get("version")))
+    data = payload["data"]
+    for key in REQUIRED_KEYS:                                         # B6 (loop)
+        if key not in data:                                           # B7
+            data[key] = {}
+    return data
