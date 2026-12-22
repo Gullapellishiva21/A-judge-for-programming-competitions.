@@ -7,10 +7,12 @@ JSON text file (the brief says: no database, use a serialised text file).
 import csv
 import json
 import os
+import shutil
 
 FORMAT_VERSION = 1
 REQUIRED_KEYS = ("users", "teams", "contests", "problems", "submissions")
 CSV_COLUMNS = ("rank", "team", "solved", "penalty", "points")
+BACKUP_PREFIX = "judge_backup_"
 
 
 class StorageError(Exception):
@@ -109,3 +111,40 @@ def export_results_csv(ranked_rows, file_path, include_header=True):
         for row in ranked_rows:                                       # B7 (loop)
             writer.writerow([row[column] for column in CSV_COLUMNS])
     return len(ranked_rows)
+
+
+# ---------------------------------------------------------------------------
+# D8 - As an admin, I want timestamped backups with automatic clean-up
+#      and the ability to restore one, so that mistakes can be undone.
+# ---------------------------------------------------------------------------
+def create_backup(source_path, backup_dir, max_backups, timestamp):
+    """Copy ``source_path`` into ``backup_dir`` and keep only ``max_backups`` copies.
+
+    ``timestamp`` is a string such as ``20261212_1715`` (passed in so the
+    function is deterministic and testable). Returns the new backup path.
+    """
+    if not os.path.isfile(source_path):                               # B1
+        raise StorageError("nothing to back up: " + str(source_path))
+    if not isinstance(max_backups, int) or max_backups < 1:           # B2
+        raise ValueError("max_backups must be an integer of at least 1")
+    if not timestamp or not str(timestamp).replace("_", "").isdigit():  # B3
+        raise ValueError("timestamp must contain only digits and underscores")
+    if not os.path.isdir(backup_dir):                                 # B4
+        os.makedirs(backup_dir)
+    backup_path = os.path.join(backup_dir, BACKUP_PREFIX + str(timestamp) + ".json")
+    shutil.copyfile(source_path, backup_path)
+    backups = sorted(name for name in os.listdir(backup_dir)
+                     if name.startswith(BACKUP_PREFIX) and name.endswith(".json"))
+    while len(backups) > max_backups:                                 # B5 (loop)
+        oldest = backups.pop(0)
+        os.remove(os.path.join(backup_dir, oldest))
+    return backup_path
+
+
+def restore_backup(backup_path, target_path):
+    """Check that ``backup_path`` is a valid data file, then copy it over ``target_path``."""
+    if not os.path.isfile(backup_path):                               # B1
+        raise StorageError("backup not found: " + str(backup_path))
+    load_state(backup_path)          # raises StorageError if the backup is corrupt
+    shutil.copyfile(backup_path, target_path)
+    return target_path
