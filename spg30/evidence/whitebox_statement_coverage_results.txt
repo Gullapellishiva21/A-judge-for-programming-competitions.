@@ -1,0 +1,23 @@
+test_backup_and_restore (spg30.test.whitebox.statement_coverage.test_backup_statement_coverage.TestStorageStatements.test_backup_and_restore) ... ok
+test_raises (spg30.test.whitebox.statement_coverage.test_difficulty_statement_coverage.TestDifficultyStatements.test_raises) ... ok
+test_returns (spg30.test.whitebox.statement_coverage.test_difficulty_statement_coverage.TestDifficultyStatements.test_returns) ... ok
+test_export (spg30.test.whitebox.statement_coverage.test_export_csv_statement_coverage.TestStorageStatements.test_export) ... ok
+test_all_statements (spg30.test.whitebox.statement_coverage.test_leaderboard_statement_coverage.TestRankStatements.test_all_statements) ... ok
+test_load_state (spg30.test.whitebox.statement_coverage.test_load_state_statement_coverage.TestStorageStatements.test_load_state) ... ok
+test_raises (spg30.test.whitebox.statement_coverage.test_penalty_statement_coverage.TestPenaltyStatements.test_raises) ... ok
+test_wrong_then_ac_and_unsolved (spg30.test.whitebox.statement_coverage.test_penalty_statement_coverage.TestPenaltyStatements.test_wrong_then_ac_and_unsolved) ... ok
+test_save_state (spg30.test.whitebox.statement_coverage.test_save_state_statement_coverage.TestStorageStatements.test_save_state) ... ok
+test_raises (spg30.test.whitebox.statement_coverage.test_scoreboard_freeze_statement_coverage.TestVisibilityStatements.test_raises) ... ok
+test_returns (spg30.test.whitebox.statement_coverage.test_scoreboard_freeze_statement_coverage.TestVisibilityStatements.test_returns) ... ok
+test_s1_raise_unknown_verdict (spg30.test.whitebox.statement_coverage.test_submission_score_statement_coverage.TestScoreStatements.test_s1_raise_unknown_verdict) ... ok
+test_s2_raise_total (spg30.test.whitebox.statement_coverage.test_submission_score_statement_coverage.TestScoreStatements.test_s2_raise_total) ... ok
+test_s3_raise_passed (spg30.test.whitebox.statement_coverage.test_submission_score_statement_coverage.TestScoreStatements.test_s3_raise_passed) ... ok
+test_s4_raise_points (spg30.test.whitebox.statement_coverage.test_submission_score_statement_coverage.TestScoreStatements.test_s4_raise_points) ... ok
+test_s5_return_ce (spg30.test.whitebox.statement_coverage.test_submission_score_statement_coverage.TestScoreStatements.test_s5_return_ce) ... ok
+test_s6_raise_ac_partial (spg30.test.whitebox.statement_coverage.test_submission_score_statement_coverage.TestScoreStatements.test_s6_raise_ac_partial) ... ok
+test_s7_return_full_and_partial (spg30.test.whitebox.statement_coverage.test_submission_score_statement_coverage.TestScoreStatements.test_s7_return_full_and_partial) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.002s
+
+OK
