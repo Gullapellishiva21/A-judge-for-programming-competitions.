@@ -12,8 +12,10 @@
 | #42 | Leaderboard and comparison | `judge/system.py`, `judge/ranking.py` | `check_system_output.txt`, screenshot |
 | #43 | Scalability | `judge/analysis.py` | `check_spg30_output.txt` lines `#43` |
 
-- `test_summary.txt`: number of tests and result for each technique. This run had no coverage
-  package installed. For coverage run `python run_tests.py --html` after `pip install -r requirements.txt`.
+- `coverage_summary.txt`: tests and coverage (statements + branches) from the GitHub Actions run
+  51202027748. All techniques together: 92.1 %. Each technique row only counts the files which
+  that technique loads, so the rows cannot be compared directly.
+- `test_summary.txt`: the same tests run on another computer without the coverage package.
 - `<technique>_results.txt`: every test by name with its result.
 - `screenshots/leaderboard_category_partition_tests.png`: 8 leaderboard tests run on a Windows PC,
   when the test folder was still called `kk123`.
