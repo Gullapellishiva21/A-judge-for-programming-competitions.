@@ -16,6 +16,7 @@ import sys
 import coverage
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+USERNAME = "spg30"
 INCLUDE = ["judge/scoring.py", "judge/storage.py"]
 TECHNIQUES = [
     ("blackbox", "category_partition"),
@@ -32,11 +33,10 @@ TECHNIQUES = [
 
 
 def find_username_folder():
-    """The folder named after the student's username that contains test/blackbox."""
-    for name in sorted(os.listdir(ROOT)):
-        if os.path.isdir(os.path.join(ROOT, name, "test", "blackbox")):
-            return name
-    raise SystemExit("No <username>/test/blackbox folder found in " + ROOT)
+    """Check that the student's own test folder exists (teammates have folders too)."""
+    if os.path.isdir(os.path.join(ROOT, USERNAME, "test", "blackbox")):
+        return USERNAME
+    raise SystemExit("No %s/test/blackbox folder found in %s" % (USERNAME, ROOT))
 
 
 def run_package(package_dir, data_file):
