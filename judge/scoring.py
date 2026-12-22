@@ -51,3 +51,35 @@ def calculate_penalty(verdicts, solve_minute, contest_duration, penalty_per_wron
         if verdict != "CE":                                           # B6
             wrong_attempts += 1
     return 0
+
+
+# ---------------------------------------------------------------------------
+# D5 - As a contestant, I want a ranked leaderboard with fair tie-breaking
+#      so that I can see my position in the contest.
+# ---------------------------------------------------------------------------
+def rank_leaderboard(entries):
+    """Sort teams by solved (desc), penalty (asc), team name and assign ranks.
+
+    Teams with the same solved count and penalty share a rank (1, 1, 3, ...).
+    Returns new dictionaries with a ``rank`` key; the input is not changed.
+    """
+    if not entries:                                                   # B1
+        return []
+    for entry in entries:                                             # B2 (loop)
+        if "team" not in entry or "solved" not in entry or "penalty" not in entry:  # B3
+            raise ValueError("each entry needs team, solved and penalty")
+        if entry["solved"] < 0 or entry["penalty"] < 0:               # B4
+            raise ValueError("solved and penalty cannot be negative")
+    ordered = sorted(entries, key=lambda e: (-e["solved"], e["penalty"], e["team"]))
+    ranked = []
+    previous_key = None
+    rank = 0
+    for position, entry in enumerate(ordered, start=1):               # B5 (loop)
+        key = (entry["solved"], entry["penalty"])
+        if key != previous_key:                                       # B6
+            rank = position
+            previous_key = key
+        row = dict(entry)
+        row["rank"] = rank
+        ranked.append(row)
+    return ranked
