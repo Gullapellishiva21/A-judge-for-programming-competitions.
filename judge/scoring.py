@@ -25,3 +25,29 @@ def calculate_submission_score(verdict, passed_tests, total_tests, max_points):
             raise ValueError("an AC verdict needs every test passed")
         return float(max_points)
     return round(max_points * passed_tests / total_tests, 2)
+
+
+# ---------------------------------------------------------------------------
+# D4 - As a contestant, I want ICPC penalty time calculated from my attempts
+#      so that faster and cleaner solving ranks higher.
+# ---------------------------------------------------------------------------
+def calculate_penalty(verdicts, solve_minute, contest_duration, penalty_per_wrong=20):
+    """Return the ICPC penalty for one problem.
+
+    ``verdicts`` are the team's verdicts for the problem in time order.
+    Wrong attempts before the first AC add ``penalty_per_wrong`` minutes each;
+    compile errors (CE) are not counted. An unsolved problem has penalty 0.
+    """
+    if contest_duration <= 0:                                         # B1
+        raise ValueError("contest_duration must be positive")
+    if penalty_per_wrong < 0:                                         # B2
+        raise ValueError("penalty_per_wrong cannot be negative")
+    wrong_attempts = 0
+    for verdict in verdicts:                                          # B3 (loop)
+        if verdict == "AC":                                           # B4
+            if solve_minute < 0 or solve_minute > contest_duration:   # B5
+                raise ValueError("solve_minute must be inside the contest")
+            return solve_minute + wrong_attempts * penalty_per_wrong
+        if verdict != "CE":                                           # B6
+            wrong_attempts += 1
+    return 0
