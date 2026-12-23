@@ -1,0 +1,28 @@
+test_backup_invalid_random (spg30.test.blackbox.random_testing.test_backup_random_testing.TestStorageRandom.test_backup_invalid_random) ... ok
+test_backup_never_exceeds_max (spg30.test.blackbox.random_testing.test_backup_random_testing.TestStorageRandom.test_backup_never_exceeds_max) ... ok
+test_difficulty_invalid_random (spg30.test.blackbox.random_testing.test_difficulty_random_testing.TestScoringRandom.test_difficulty_invalid_random) ... ok
+test_difficulty_properties (spg30.test.blackbox.random_testing.test_difficulty_random_testing.TestScoringRandom.test_difficulty_properties) ... ok
+test_csv_invalid_random (spg30.test.blackbox.random_testing.test_export_csv_random_testing.TestStorageRandom.test_csv_invalid_random) ... ok
+test_csv_row_count_random (spg30.test.blackbox.random_testing.test_export_csv_random_testing.TestStorageRandom.test_csv_row_count_random) ... ok
+test_ranking_invalid_random (spg30.test.blackbox.random_testing.test_leaderboard_random_testing.TestScoringRandom.test_ranking_invalid_random) ... ok
+test_ranking_properties (spg30.test.blackbox.random_testing.test_leaderboard_random_testing.TestScoringRandom.test_ranking_properties) ... ok
+test_load_random_garbage (spg30.test.blackbox.random_testing.test_load_state_random_testing.TestStorageRandom.test_load_random_garbage) ... ok
+test_load_random_missing_sections (spg30.test.blackbox.random_testing.test_load_state_random_testing.TestStorageRandom.test_load_random_missing_sections) ... ok
+test_save_load_round_trip (spg30.test.blackbox.random_testing.test_load_state_random_testing.TestStorageRandom.test_save_load_round_trip) ... ok
+test_penalty_invalid_random (spg30.test.blackbox.random_testing.test_penalty_random_testing.TestScoringRandom.test_penalty_invalid_random) ... ok
+test_penalty_properties (spg30.test.blackbox.random_testing.test_penalty_random_testing.TestScoringRandom.test_penalty_properties) ... ok
+test_save_random_invalid (spg30.test.blackbox.random_testing.test_save_state_random_testing.TestStorageRandom.test_save_random_invalid) ... ok
+test_visibility_invalid_random (spg30.test.blackbox.random_testing.test_scoreboard_freeze_random_testing.TestScoringRandom.test_visibility_invalid_random) ... ok
+test_visibility_properties (spg30.test.blackbox.random_testing.test_scoreboard_freeze_random_testing.TestScoringRandom.test_visibility_properties) ... ok
+test_exact_curves_are_recognised (spg30.test.blackbox.random_testing.test_solutions_random_testing.TestRandom.test_exact_curves_are_recognised) ... ok
+test_list_inputs_hold_n_numbers_and_repeat (spg30.test.blackbox.random_testing.test_solutions_random_testing.TestRandom.test_list_inputs_hold_n_numbers_and_repeat) ... ok
+test_quadratic_with_five_percent_noise (spg30.test.blackbox.random_testing.test_solutions_random_testing.TestRandom.test_quadratic_with_five_percent_noise) ... ok
+test_ranking_is_complete_and_never_holds_unverified_code (spg30.test.blackbox.random_testing.test_solutions_random_testing.TestRandom.test_ranking_is_complete_and_never_holds_unverified_code) ... ok
+test_spaces_never_change_the_comparison (spg30.test.blackbox.random_testing.test_solutions_random_testing.TestRandom.test_spaces_never_change_the_comparison) ... ok
+test_score_invalid_random (spg30.test.blackbox.random_testing.test_submission_score_random_testing.TestScoringRandom.test_score_invalid_random) ... ok
+test_score_properties (spg30.test.blackbox.random_testing.test_submission_score_random_testing.TestScoringRandom.test_score_properties) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.077s
+
+OK

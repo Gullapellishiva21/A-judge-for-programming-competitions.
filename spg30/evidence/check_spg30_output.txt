@@ -1,0 +1,30 @@
+#40 requirements: {'max_time_class': 'O(n)', 'max_space_class': 'O(n)', 'input_kind': 'number', 'sizes': [500, 1000, 2000, 4000]}
+#38 alice submitted S1
+#39 verdict AC, 2 of 2 tests
+#41 feedback: Accepted: all 2 tests passed.
+#38 carol submitted S2
+#39 verdict AC, 2 of 2 tests
+#41 feedback: Accepted: all 2 tests passed.
+#38 dave submitted S3
+#39 verdict WA, 1 of 2 tests
+#41 feedback: The program ran but printed a wrong answer. Passed 1 of 2 tests. First failure: test 2 (hidden).
+#38 dave submitted S4
+#39 verdict RE, 0 of 2 tests
+#41 feedback: The program crashed. Check input reading, indexes and division by zero. Passed 0 of 2 tests. First failure: test 1 (sample). Input '4\n', expected '6\n'.
+#38 dave submitted S5
+#39 verdict CE, 0 of 2 tests
+#41 feedback: Syntax error on line 1: '(' was never closed.
+#43 S1 growth: [(500, '0.0057s'), (1000, '0.0232s'), (2000, '0.0977s'), (4000, '0.3927s')]
+#35 S1 estimated time: O(n^2)
+#36 S1 estimated space: O(1)
+#43 S2 growth: [(500, '0.0000s'), (1000, '0.0000s'), (2000, '0.0000s'), (4000, '0.0000s')]
+#35 S2 estimated time: O(1)
+#36 S2 estimated space: O(1)
+#39 a wrong solution is not analysed or ranked -> only accepted (AC) submissions are analysed
+#37 rank 1: S2 Bravo time O(1), missed: -
+#37 rank 2: S1 Alpha time O(n^2), missed: time is O(n^2), allowed O(n)
+#42 leaderboard: 1 Alpha solved=1 penalty=5
+#42 leaderboard: 2 Bravo solved=1 penalty=9
+#42 leaderboard: 3 Delta solved=0 penalty=0
+#42 carol compared with the others: {'rank': 2, 'teams': 3, 'ahead': ['Alpha'], 'behind': ['Delta'], 'solved_gap': 0, 'points_gap': 0.0}
+Saved and loaded again: True

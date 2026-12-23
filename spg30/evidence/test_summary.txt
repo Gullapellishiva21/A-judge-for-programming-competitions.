@@ -1,0 +1,17 @@
+Tests for user folder: spg30
+coverage is not installed: running the tests without measuring coverage
+
+Type       Technique             Tests Failed   Result  Coverage
+----------------------------------------------------------------
+blackbox   category_partition      107      0     PASS       n/a
+blackbox   boundary_value           92      0     PASS       n/a
+blackbox   combinatorial            12      0     PASS       n/a
+blackbox   random_testing           23      0     PASS       n/a
+whitebox   statement_coverage       19      0     PASS       n/a
+whitebox   branch_coverage          80      0     PASS       n/a
+whitebox   condition_coverage       56      0     PASS       n/a
+whitebox   path_coverage            69      0     PASS       n/a
+whitebox   symbolic_execution       65      0     PASS       n/a
+whitebox   concolic_testing          9      0     PASS       n/a
+----------------------------------------------------------------
+TOTAL / all techniques together    532        ALL PASS       n/a

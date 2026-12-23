@@ -1,0 +1,17 @@
+Tests for user folder: spg30
+Coverage measured on: judge/scoring.py, judge/storage.py, judge/analysis.py, judge/ranking.py, judge/feedback.py, judge/submissions.py (statements + branches)
+
+Type       Technique             Tests Failed   Result  Coverage
+----------------------------------------------------------------
+blackbox   category_partition      107      0     PASS     84.2%
+blackbox   boundary_value           92      0     PASS     69.9%
+blackbox   combinatorial            12      0     PASS     91.8%
+blackbox   random_testing           23      0     PASS     54.9%
+whitebox   statement_coverage       19      0     PASS     99.0%
+whitebox   branch_coverage          80      0     PASS     89.5%
+whitebox   condition_coverage       56      0     PASS     62.3%
+whitebox   path_coverage            69      0     PASS    100.0%
+whitebox   symbolic_execution       65      0     PASS    100.0%
+whitebox   concolic_testing          9      0     PASS    100.0%
+----------------------------------------------------------------
+TOTAL / all techniques together    532        ALL PASS     92.1%
