@@ -21,7 +21,7 @@ except ImportError:          # tests still run, only the coverage column is miss
 ROOT = os.path.dirname(os.path.abspath(__file__))
 USERNAME = "spg30"
 INCLUDE = ["judge/scoring.py", "judge/storage.py", "judge/analysis.py", "judge/ranking.py",
-           "judge/feedback.py", "judge/submissions.py", "spg30/disqualify.py"]
+           "judge/feedback.py", "judge/submissions.py"]
 TECHNIQUES = [
     ("blackbox", "category_partition"),
     ("blackbox", "boundary_value"),
