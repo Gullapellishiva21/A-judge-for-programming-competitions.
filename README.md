@@ -91,3 +91,62 @@ such as `{n} {n}` (Sum of Two) or `{word}` (Reverse Word).
 The complexity is estimated from measurements, so neighbouring classes such as O(n) and O(n log n)
 can be mixed up; the ranking treats these two as equal. Submitted code runs in a separate process with a time limit, but not in a sandbox:
 only run code from people you trust.
+
+## Alfaz Khader (mak80)
+
+Public GitHub repository: `https://github.com/Gullapellishiva21/A-judge-for-programming-competitions.` (the final full stop is part of the repository name).
+
+### Set up
+1. Unzip the submitted zip file. This creates the project folder.
+2. In PyCharm choose **File > Open** and select the project folder.
+3. Open the **Terminal** in PyCharm and run `pip install -r requirements.txt`. It installs coverage, Flask, Flask-SQLAlchemy and Flask-Login.
+4. This project was tested with Python 3.14.7.
+5. Run every command below from the project root folder.
+
+### My user stories
+| Story | Feature | File |
+|---|---|---|
+| 1 | Create a contest with time window validation | `mak80/contest.py` |
+| 2 | Login with role permissions | `app.py` (project root) |
+| 3 | Verdict engine | `mak80/verdict.py` |
+| 4 | ICPC-style penalty calculation | `mak80/icpc.py` |
+| 5 | Add problems to a contest | `mak80/addproblem.py` |
+| 6 | Rejudge a submission and update score | `mak80/rejudge.py` |
+| 7 | Submission history with filters | `mak80/submissionhistory.py` |
+| 8 | Export final results report | `mak80/exportfinalresult.py` |
+| 9 | Save and load contest state to JSON | `mak80/saveandloadcontest.py` |
+
+Story 2 is a small Flask web app. To try it, run `python app.py` and open `http://127.0.0.1:5000` in a browser. Its tests add temporary users to the local database and remove them afterwards.
+
+### My tests
+All tests are in `mak80/test`. Black-box tests are in `blackbox/category_partition`, `blackbox/boundary_value` and `blackbox/random_testing`. White-box tests are in `whitebox/statement_coverage`, `whitebox/branch_coverage`, `whitebox/condition_coverage`, `whitebox/symbolic_execution` and `whitebox/concolic_testing`.
+
+Run all my tests with coverage:
+
+```
+coverage run --branch --omit="*/test/*,*/.venv/*" -m unittest discover -s mak80/test -t .
+coverage report -m
+```
+
+Every test should pass and the output ends with `OK`.
+
+To run one technique, change the folder after `-s`, for example:
+
+```
+coverage run --branch --omit="*/test/*,*/.venv/*" -m unittest discover -s mak80/test/whitebox/concolic_testing -t .
+coverage report -m
+```
+
+### My results
+| Technique | Folder | Tests | Coverage |
+|---|---|---|---|
+| Category partition | `blackbox/category_partition` | 267 | 99% |
+| Boundary value | `blackbox/boundary_value` | 164 | 87% |
+| Random testing | `blackbox/random_testing` | 88 | 88% |
+| Statement coverage | `whitebox/statement_coverage` | 92 | 99% |
+| Branch coverage | `whitebox/branch_coverage` | 173 | 99% |
+| Condition coverage | `whitebox/condition_coverage` | 189 | 94% |
+| Symbolic execution | `whitebox/symbolic_execution` | 146 | 93% |
+| Concolic testing | `whitebox/concolic_testing` | 130 | 99% |
+
+The only line not covered by the concolic run is line 125 of `app.py`. Screenshots of these runs are in `mak80/evidence`.
