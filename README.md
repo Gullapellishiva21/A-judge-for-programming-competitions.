@@ -92,6 +92,102 @@ The complexity is estimated from measurements, so neighbouring classes such as O
 can be mixed up; the ranking treats these two as equal. Submitted code runs in a separate process with a time limit, but not in a sandbox:
 only run code from people you trust.
 
+ readme-sm1471
+## sm1471 (Shayan Mohammed)
+
+All my code is in `sm1471/`. My tests are in `sm1471/test/`. There is no GUI and no database. The program is text-based and uses Python only.
+
+### 1. Uncompress the project
+
+1. Copy the submitted `.zip` file to the lab computer (for example the Desktop).
+2. Right-click the zip, choose Extract All, and extract it to a folder.
+3. Open the extracted folder. It must contain the folders `sm1471/` (and the other members' folders) directly inside it.
+
+### 2. Import the project into PyCharm (Percy Gee lab)
+
+1. Open PyCharm and choose Open.
+2. Select the extracted project folder (the one that contains `sm1471/`) and click OK. Choose "Trust Project" if asked.
+3. If PyCharm asks for an interpreter, go to File, Settings, Project, Python Interpreter, and choose Add Interpreter, Add Local Interpreter, Virtualenv, then OK. Wait until the bottom bar stops showing "Indexing".
+4. Open the Terminal tab at the bottom. The prompt must end in the project folder.
+
+### 3. Compile and run the code
+
+Python needs no separate compile step. To check that all my files compile:
+
+```
+python -m compileall sm1471
+```
+
+To run the interactive team registration (Story 10):
+
+```
+python -m sm1471.register_team
+```
+
+The other modules are functions that the tests call.
+
+### 4. Run all my test cases
+
+Run all my tests (Terminal, project root):
+
+```
+python -m unittest discover -s sm1471/test -t . -p "test_*.py"
+```
+
+The last lines must say `OK`.
+
+Run only one group:
+
+```
+python -m unittest discover -s sm1471/test/blackbox -t . -p "test_*.py"
+python -m unittest discover -s sm1471/test/whitebox -t . -p "test_*.py"
+python -m unittest discover -s sm1471/test/whitebox/concolic_testing -t . -p "test_*.py"
+```
+
+Run one file (example):
+
+```
+python -m unittest sm1471.test.whitebox.concolic_testing.test_scoreboard_concolic
+```
+
+### 5. Measure coverage (coverage.py, branch coverage)
+
+If `coverage` is not found, run `pip install coverage` first.
+
+```
+coverage run --branch -m unittest discover -s sm1471/test -t . -p "test_*.py"
+coverage report -m --include="sm1471/*"
+```
+
+### My modules (user stories 10 to 18)
+
+| Story | File | What it does |
+| --- | --- | --- |
+| 10 | `register_team.py` | Registers participants and teams, saves them to a file |
+| 11 | `submission_rate_limiter.py` | Limits how often a team can submit |
+| 12 | `plagiarism_detector.py` | Normalises code and checks similarity |
+| 13 | `ioi_scoring.py` | IOI scoring of submissions |
+| 14 | `testcases.py` | Adds, removes and lists test cases |
+| 15 | `scoreboard.py` | Builds the scoreboard and the freeze |
+| 16 | `contestanalytics.py` | Contest analytics (acceptance rates, easiest and hardest problem) |
+| 17 | `clarificationrequest.py` | Clarification requests and answers |
+| 18 | `disqualifyaparticipantandrecompute.py` | Disqualifies a team and recomputes the rankings |
+
+### Test folders
+
+- `sm1471/test/blackbox/` holds `category_partition`, `boundary_value` and `random_testing`.
+- `sm1471/test/whitebox/` holds `statement_coverage`, `branch_coverage`, `condition_coverage`, `symbolic_execution` and `concolic_testing`.
+
+### Notes
+
+- **Testing techniques:** black-box = category partition, boundary value, random testing. White-box = statement, branch and condition coverage, symbolic execution and concolic testing.
+- **Where the technique is named:** each test file starts with a comment or docstring that says which technique it uses and which tool (`unittest`, coverage.py).
+- **Symbolic execution:** each path of a function gets a path condition, and one test is written per path.
+- **Concolic testing:** each `test_runN` in `sm1471/test/whitebox/concolic_testing/` is one concolic run. It uses a concrete input, records the path taken, negates the last condition, and the next run uses a new input.
+- **Concolic notes:** the trees, path conditions and run tables for stories 10 to 18 are in `sm1471/concolic_notes_sm1471.md` and in the report.
+- **Test data:** `register_team.py` tests use a temporary file, so no `registrations.json` is created.
+- **If a command fails:** make sure the Terminal is open at the project root, not inside `sm1471/`.
+
 ## Alfaz Khader (mak80)
 
 Public GitHub repository: `https://github.com/Gullapellishiva21/A-judge-for-programming-competitions.` (the final full stop is part of the repository name).
@@ -150,3 +246,4 @@ coverage report -m
 | Concolic testing | `whitebox/concolic_testing` | 130 | 99% |
 
 The only line not covered by the concolic run is line 125 of `app.py`. Screenshots of these runs are in `mak80/evidence`.
+ main
