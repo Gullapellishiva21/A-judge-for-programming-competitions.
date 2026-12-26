@@ -1,1 +1,4 @@
 coverage
+Flask
+Flask-SQLAlchemy
+Flask-Login
