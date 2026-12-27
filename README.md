@@ -193,10 +193,10 @@ coverage report -m --include="sm1471/*"
 Public GitHub repository: `https://github.com/Gullapellishiva21/A-judge-for-programming-competitions.` (the final full stop is part of the repository name).
 
 ### Set up
-1. Unzip the submitted zip file. This creates the project folder.
+1. Unzip the submitted zip file. This creates the project folder. On a Percy Gee lab PC the steps are the same.
 2. In PyCharm choose **File > Open** and select the project folder.
 3. Open the **Terminal** in PyCharm and run `pip install -r requirements.txt`. It installs coverage, Flask, Flask-SQLAlchemy and Flask-Login.
-4. This project was tested with Python 3.14.7.
+4. This project was tested with Python 3.14.7. Python 3.10 or newer is needed.
 5. Run every command below from the project root folder.
 
 ### My user stories
@@ -246,4 +246,3 @@ coverage report -m
 | Concolic testing | `whitebox/concolic_testing` | 130 | 99% |
 
 The only line not covered by the concolic run is line 125 of `app.py`. Screenshots of these runs are in `mak80/evidence`.
- main
